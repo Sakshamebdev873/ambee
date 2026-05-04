@@ -1,26 +1,162 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@config '../tailwind.config.ts';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── DESIGN TOKENS ── */
+:root,
+[data-theme="dark"] {
+  --bg:           #08090b;
+  --bg2:          #0d0f12;
+  --bg3:          #111418;
+  --surface:      #161a1f;
+  --surface2:     #1c2128;
+  --border:       rgba(255,255,255,0.07);
+  --border2:      rgba(255,255,255,0.12);
+  --text:         #f0f2f5;
+  --text2:        #8b929e;
+  --text3:        #5a6270;
+  --accent:       #f5a623;
+  --accent2:      #e8922a;
+  --accent-dim:   rgba(245,166,35,0.12);
+  --accent-glow:  rgba(245,166,35,0.28);
+  --green:        #4ade80;
+  --red:          #f87171;
+  --blue:         #60a5fa;
+  --purple:       #c084fc;
+  --shadow-card:  0 16px 40px rgba(0,0,0,0.40);
+  --shadow-hero:  0 32px 80px rgba(0,0,0,0.60);
+  --nav-h:        68px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="light"] {
+  --bg:           #f7f8fa;
+  --bg2:          #eef0f4;
+  --bg3:          #e5e8ed;
+  --surface:      #ffffff;
+  --surface2:     #f0f2f6;
+  --border:       rgba(0,0,0,0.08);
+  --border2:      rgba(0,0,0,0.14);
+  --text:         #0d0f12;
+  --text2:        #4a5260;
+  --text3:        #8b929e;
+  --accent:       #d4870a;
+  --accent2:      #b8720a;
+  --accent-dim:   rgba(212,135,10,0.10);
+  --accent-glow:  rgba(212,135,10,0.22);
+  --green:        #16a34a;
+  --red:          #dc2626;
+  --blue:         #2563eb;
+  --purple:       #7c3aed;
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.08);
+  --shadow-hero:  0 16px 60px rgba(0,0,0,0.10);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── BASE ── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-bg text-primary font-body antialiased overflow-x-hidden;
+    transition: background 0.3s ease, color 0.3s ease;
   }
+
+  h1, h2, h3, h4 {
+    @apply font-head tracking-tight text-primary;
+    line-height: 1.1;
+  }
+
+  a { @apply no-underline text-inherit; }
+  button { @apply cursor-pointer font-body; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── COMPONENTS ── */
+@layer components {
+
+  /* Grid overlays */
+  .grid-overlay {
+    @apply absolute inset-0 pointer-events-none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  [data-theme="light"] .grid-overlay {
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  }
+  .grid-overlay-sm {
+    @apply absolute inset-0 pointer-events-none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  [data-theme="light"] .grid-overlay-sm {
+    background-image:
+      linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center font-semibold rounded-lg px-5 py-2 text-sm border-0 transition-all duration-200;
+    background: var(--accent);
+    color: #000;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm transition-all duration-200;
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text3); background: var(--surface2); }
+
+  /* Section label */
+  .section-label {
+    @apply inline-block text-xs font-semibold uppercase tracking-widest mb-4;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+  }
+
+  /* Chip */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    padding-left: 6px;
+  }
+  .chip-dot { @apply inline-block w-1.5 h-1.5 rounded-full; }
+
+  /* Fit badges */
+  .fit-high { @apply inline-block px-2 py-0.5 rounded text-xs font-semibold; background: rgba(74,222,128,0.12); color: var(--green); }
+  .fit-med  { @apply inline-block px-2 py-0.5 rounded text-xs font-semibold; background: rgba(245,166,35,0.12);  color: var(--accent); }
+  .fit-low  { @apply inline-block px-2 py-0.5 rounded text-xs font-semibold; background: rgba(239,68,68,0.10);   color: var(--red); }
+
+  /* Score bar */
+  .score-bar-wrap { @apply flex items-center gap-2; }
+  .score-bar      { @apply flex-1 h-1 rounded-full overflow-hidden; background: var(--surface2); }
+  .score-bar-fill { @apply h-full rounded-full; background: var(--accent); }
+  .score-num      { @apply text-xs w-7 text-right; color: var(--text3); }
+}
+
+/* ── UTILITIES ── */
+@layer utilities {
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--accent) 0%, #f7c75a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-delay-1 { animation-delay: 0.10s; opacity: 0; }
+  .animate-delay-2 { animation-delay: 0.20s; opacity: 0; }
+  .animate-delay-3 { animation-delay: 0.35s; opacity: 0; }
+  .animate-delay-4 { animation-delay: 0.50s; opacity: 0; }
+  .animate-delay-5 { animation-delay: 0.65s; opacity: 0; }
+  .animate-delay-6 { animation-delay: 0.70s; opacity: 0; }
 }
